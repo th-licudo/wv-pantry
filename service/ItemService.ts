@@ -5,6 +5,7 @@
 import { deleteItemAction } from "@/features/inventory/server/deleleItemAction";
 import toast from "react-hot-toast";
 
+//Jeorgie Delete functionality
 export const handleDelete = async (id: string) => {
   console.log("Delete clicked:", id);
 

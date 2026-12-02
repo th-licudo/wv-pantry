@@ -34,7 +34,7 @@ export const columns = columnHelper.columns([
   
       <div className="flex gap-2">
         <EditItemDialog data={row.original} />
-        <Button variant="destructive" onClick={()=>handleDelete(row.original._id)}>
+        <Button variant="destructive" onClick={()=>handleDelete(row.original._id)}> {/*Jeorgie: Apply the delete functionality on the button */}
           <Trash2 />
         </Button>
       </div>
