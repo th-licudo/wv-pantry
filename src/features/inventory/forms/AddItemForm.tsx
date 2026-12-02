@@ -16,6 +16,7 @@ import {
   FormNumberInput,
   FormSelect,
 } from "@/components/ui/form-ui";
+import { useCategoriesContext } from "@/contexts/CategoryContext";
 
 /* Sean Lester Benavides
 Added Item Form */
@@ -24,6 +25,7 @@ interface ItemFormProps {
 }
 
 export default function AddItemForm({ onSuccessAction }: ItemFormProps) {
+  const { categories } = useCategoriesContext();
   const form = useForm({
     resolver: zodResolver(ItemSchema),
     defaultValues: {
@@ -61,19 +63,15 @@ export default function AddItemForm({ onSuccessAction }: ItemFormProps) {
           disabled={isSubmitting}
         />
 
-        {/* <FormInput
-          control={form.control}
-          name="category"
-          label="Category"
-          placeholder="Enter Category"
-          disabled={isSubmitting}
-        /> */}
-
         <FormSelect
           control={form.control}
           name="category"
           label="Category"
           placeholder="Select Category"
+          options={categories.map((cat) => ({
+            key: cat._id.toString(),
+            label: cat.name,
+          }))}
           disabled={isSubmitting}
         />
 
