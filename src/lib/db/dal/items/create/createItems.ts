@@ -1,6 +1,7 @@
 import { DbCollections } from "@/lib/enum/DbCollections";
 import { ItemDbModel } from "../../../../../../types/db/item.db-model";
 import { getCollection } from "@/lib/mongo/getDatabase";
+import { revalidatePath } from "next/cache";
 
 export const createItems = async (
   itemDocument: ItemDbModel,
@@ -11,6 +12,8 @@ export const createItems = async (
     const collection = await getCollection<ItemDbModel>(DbCollections.ITEMS);
 
     const result = await collection.insertOne(itemDocument);
+    
+    revalidatePath("/");
 
     return {
       success: true,

@@ -15,6 +15,7 @@ export const getItems = async (): Promise<ItemModel[]> => {
   const items = result.map((item) => ({
     ...item,
     _id: item._id.toString(),
+    category: item.category.toString(),
   }));
 
   return items;
@@ -24,12 +25,13 @@ export const getGroceryItems = async (): Promise<ItemModel[]> => {
   const collection = await getCollection<ItemDbModel>(DbCollections.ITEMS);
 
   const result = await collection
-    .find({ expiration_date: { $exists: true } })
+    .find({ expiration_date: { $exists: true, $ne: null } })
     .toArray();
 
   const groceryItems = result.map((item) => ({
     ...item,
     _id: item._id.toString(),
+    category: item.category.toString(),
   }));
 
   return groceryItems;

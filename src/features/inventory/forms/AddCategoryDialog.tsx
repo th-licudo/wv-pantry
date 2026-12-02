@@ -16,12 +16,14 @@ export default function AddCategoryDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
-        <Button variant="secondary">
-          <Plus />
-          Add Category
-        </Button>
-      </DialogTrigger>
+      <DialogTrigger
+        render={
+          <Button variant="secondary">
+            <Plus />
+            Add Category
+          </Button>
+        }
+      />
       <DialogContent className="max-h-[98%] sm:max-w-2/3">
         <DialogHeader>
           <DialogTitle>Add New Item</DialogTitle>

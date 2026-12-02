@@ -10,4 +10,13 @@ export const ItemSchema = z.object({
   expiration_date: z.date().optional(),
 });
 
+export const EditItemSchema = z.object({
+  _id: z.string().min(1, { message: "Item ID is required" }),
+  name: z.string().min(1, { message: "Name is required" }),
+  quantity: z.number().min(1, { message: "Quantity must be at least 1" }),
+  category: z.string().min(1, { message: "Category is required" }),
+  expiration_date: z.date().optional(),
+});
+
 export type ItemFormValues = z.infer<typeof ItemSchema>;
+export type EditItemFormValues = z.infer<typeof EditItemSchema>;

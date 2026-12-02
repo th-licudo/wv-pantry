@@ -16,12 +16,14 @@ export default function AddItemDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
-        <Button variant="secondary">
-          <Plus />
-          Add Item
-        </Button>
-      </DialogTrigger>
+      <DialogTrigger
+        render={
+          <Button variant="secondary">
+            <Plus />
+            Add Item
+          </Button>
+        }
+      />
       <DialogContent className="max-h-[98%] sm:max-w-2/3">
         <DialogHeader>
           <DialogTitle>Add New Item</DialogTitle>

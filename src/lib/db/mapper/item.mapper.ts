@@ -1,4 +1,7 @@
-import { ItemFormValues } from "@/features/inventory/schema/ItemSchema";
+import {
+  EditItemFormValues,
+  ItemFormValues,
+} from "@/features/inventory/schema/ItemSchema";
 import { ItemDbModel } from "../../../../types/db/item.db-model";
 import { ObjectId } from "mongodb";
 
@@ -9,6 +12,24 @@ export const itemMapper = {
   toDocument(formData: ItemFormValues): ItemDbModel {
     return {
       _id: new ObjectId(),
+      name: formData.name,
+      category: formData.category,
+      quantity: formData.quantity,
+      expiration_date: formData.expiration_date
+        ? formData.expiration_date
+        : null,
+      created_by: null,
+      modified_by: null,
+      created_at: new Date(),
+      updated_at: new Date(),
+    };
+  },
+};
+
+export const editItemMapper = {
+  toDocument(formData: EditItemFormValues): ItemDbModel {
+    return {
+      _id: new ObjectId(formData._id),
       name: formData.name,
       category: formData.category,
       quantity: formData.quantity,
