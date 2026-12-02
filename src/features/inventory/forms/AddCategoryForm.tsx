@@ -46,7 +46,7 @@ export default function AddCategoryForm({ onSuccessAction }: ItemFormProps) {
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
-      <div>
+      <div className="flex flex-col gap-4">
         <FormInput
           control={form.control}
           name="name"
