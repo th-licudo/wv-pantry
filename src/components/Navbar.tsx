@@ -1,29 +1,21 @@
-import Link from "next/link";
+import { Plus } from "lucide-react";
+import { Button } from "./ui/button";
 
 export default function Navbar() {
   return (
-    <nav className="bg-gray-800 p-4">
-      <div className="container mx-auto flex justify-between items-center">
-        <Link href="/" className="text-white text-xl font-bold">
-          MongoDB Restaurants
-        </Link>
-        <div className="space-x-4">
-          <Link
-            href="/"
-            className="text-gray-300 hover:text-white transition-colors"
-          >
-            All Restaurants
-          </Link>
-          <Link
-            href="/browse"
-            className="text-gray-300 hover:text-white transition-colors"
-          >
-            Filtered Restaurants
-          </Link>
+    <nav className="bg-black p-4">
+      <div className="container mx-auto flex items-center justify-end">
+        <div className="flex gap-2">
+          <Button variant="secondary">
+            <Plus />
+            Add Item
+          </Button>
+          <Button variant="secondary">
+            <Plus />
+            Create Category
+          </Button>
         </div>
       </div>
     </nav>
   );
 }
-
-
