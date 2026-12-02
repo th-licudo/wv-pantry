@@ -28,3 +28,15 @@ export interface ItemModel {
   created_at: Date;
   updated_at: Date;
 }
+
+export interface ItemDomainModel {
+  _id: string;
+  name: string;
+  quantity: number;
+  category: string;
+  expiration_date?: Date | null;
+  created_by: ObjectId | null;
+  modified_by: ObjectId | null;
+  created_at: Date;
+  updated_at: Date;
+}

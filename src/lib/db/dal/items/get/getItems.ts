@@ -1,6 +1,7 @@
 import { DbCollections } from "@/lib/enum/DbCollections";
 import {
   ItemDbModel,
+  ItemDomainModel,
   ItemModel,
 } from "../../../../../../types/db/item.db-model";
 import { getCollection } from "@/lib/mongo/getDatabase";
@@ -8,8 +9,32 @@ import { getCollection } from "@/lib/mongo/getDatabase";
 export const getItems = async (): Promise<ItemModel[]> => {
   const collection = await getCollection<ItemDbModel>(DbCollections.ITEMS);
 
+  const pipeline = [
+    { $match: { expiration_date: undefined } },
+    {
+      $lookup: {
+        from: DbCollections.CATEGORIES,
+        localField: "category",
+        foreignField: "_id",
+        pipeline: [
+          {
+            $project: {
+              name: 1,
+            },
+          },
+        ],
+        as: "category_object",
+      },
+    },
+    {
+      $addFields: {
+        category_name: "$category_object.name",
+      },
+    },
+    { $project: { category_object: 0 } },
+  ];
   const result = await collection
-    .find({ expiration_date: undefined })
+    .aggregate<ItemDomainModel>(pipeline)
     .toArray();
 
   const items = result.map((item) => ({
