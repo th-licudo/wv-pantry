@@ -42,6 +42,15 @@ export const columns = columnHelper.columns([
         </Button>
       );
     },
+    cell: ({ row }) => {
+      return (
+        <span>
+          {row.original.category_name
+            ?.map((cat) => (cat ? cat : "No Category"))
+            .join(", ")}
+        </span>
+      );
+    },
   }),
   columnHelper.accessor("quantity", {
     header: ({ column }) => {
@@ -79,8 +88,15 @@ export const columns = columnHelper.columns([
           </div>
 
           <div className="flex items-center justify-center">
-            {lowStock && <Badge variant="default" className="bg-warning
-            ">Low Stock</Badge>}
+            {lowStock && (
+              <Badge
+                variant="default"
+                className="bg-warning
+            "
+              >
+                Low Stock
+              </Badge>
+            )}
           </div>
         </div>
       );
