@@ -1,0 +1,56 @@
+/* A slim, unobtrusive scrollbar everywhere in the app — the browser default
+   is too bulky, on both the page's own scroll and any inner scroll area
+   (card lists, dropdown panels, tables), vertical or horizontal.
+
+   Applied two ways: `html` + the `*`-scoped `::-webkit-scrollbar` rules give
+   every scrollable element this look by default (including the page's own
+   scroll), and `scrollbar-thin` below is a utility class components can
+   still apply explicitly for clarity at the call site. */
+@layer base {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent-4) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--color-accent-4);
+    border-radius: 9999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-accent-5);
+  }
+}
+
+/* Plain `@layer utilities` + flat selectors, not Tailwind's `@utility` +
+   `&` nesting — `@utility` isn't a real style rule, so `&` inside it has no
+   selector to expand from (the build still special-cases it, but static CSS
+   tooling rightly flags it as unscoped). `scrollbar-thin` is never combined
+   with a variant (dark:, hover:, etc.) anywhere in the app, so a plain
+   utility-layer class is equivalent. */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent-4) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-accent-4);
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-accent-5);
+  }
+}
