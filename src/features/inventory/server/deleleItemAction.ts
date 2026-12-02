@@ -1,3 +1,5 @@
+"use server"
+
 import { deleteItems } from "@/lib/db/dal/items/delete/deleteItems";
 
 export const deleteItemAction = async (id: string) => {
@@ -15,6 +17,7 @@ export const deleteItemAction = async (id: string) => {
       };
     }
 
+    console.log("success")
     return { success: true, message: "Deleted Item" };
   } catch (error) {
     return {

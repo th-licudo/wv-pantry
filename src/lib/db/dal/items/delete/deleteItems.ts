@@ -1,13 +1,17 @@
 import { DbCollections } from "@/lib/enum/DbCollections";
 import { ItemDbModel } from "../../../../../../types/db/item.db-model";
 import { getCollection } from "@/lib/mongo/getDatabase";
+import { ObjectId } from "mongodb";
+import { revalidatePath } from "next/cache";
 
 export const deleteItems = async (id: string) => {
   try {
     const collection =  await getCollection<ItemDbModel>(DbCollections.ITEMS)
     const result = await collection.deleteOne({
-      id:id
+      _id:new ObjectId(id)
     })
+
+    revalidatePath("/");
    
     if (result.deletedCount === 0) {
       return {
