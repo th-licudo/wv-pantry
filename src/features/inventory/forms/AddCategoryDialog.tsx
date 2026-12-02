@@ -11,6 +11,9 @@ import AddCategoryForm from "@/features/inventory/forms/AddCategoryForm";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 
+/* Sean Lester Benavides
+Added Category Dialog */
+
 export default function AddCategoryDialog() {
   const [open, setOpen] = useState(false);
 

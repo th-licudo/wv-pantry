@@ -13,7 +13,7 @@ export const itemMapper = {
     return {
       _id: new ObjectId(),
       name: formData.name,
-      category: formData.category,
+      category: new ObjectId(formData.category),
       quantity: formData.quantity,
       expiration_date: formData.expiration_date
         ? formData.expiration_date

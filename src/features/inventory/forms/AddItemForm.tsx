@@ -10,13 +10,22 @@ import { Button } from "@/components/ui/button";
 import { Loader2Icon } from "lucide-react";
 import { addItemAction } from "@/features/inventory/server/addItemAction";
 import { toast } from "sonner";
-import { FormDate, FormInput, FormNumberInput } from "@/components/ui/form-ui";
+import {
+  FormCombobox,
+  FormDate,
+  FormInput,
+  FormNumberInput,
+} from "@/components/ui/form-ui";
+import { useCategoriesContext } from "@/contexts/CategoryContext";
 
+/* Sean Lester Benavides
+Added Item Form */
 interface ItemFormProps {
   onSuccessAction?: () => void;
 }
 
 export default function AddItemForm({ onSuccessAction }: ItemFormProps) {
+  const { categories } = useCategoriesContext();
   const form = useForm({
     resolver: zodResolver(ItemSchema),
     defaultValues: {
@@ -53,13 +62,19 @@ export default function AddItemForm({ onSuccessAction }: ItemFormProps) {
           placeholder="Enter item name"
           disabled={isSubmitting}
         />
-        <FormInput
+
+        <FormCombobox
           control={form.control}
           name="category"
           label="Category"
-          placeholder="Enter Category"
+          placeholder="Select Category"
+          options={categories.map((cat) => ({
+            key: cat._id.toString(),
+            label: cat.name,
+          }))}
           disabled={isSubmitting}
         />
+
         <FormNumberInput
           control={form.control}
           name="quantity"

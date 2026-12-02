@@ -3,6 +3,9 @@ import { ItemDbModel } from "../../../../../../types/db/item.db-model";
 import { getCollection } from "@/lib/mongo/getDatabase";
 import { revalidatePath } from "next/cache";
 
+/* Sean Lester Benavides
+Created DAL for POST item */
+
 export const createItems = async (
   itemDocument: ItemDbModel,
 ): Promise<

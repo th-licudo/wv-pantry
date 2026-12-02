@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import { getAllRoles } from "@/lib/db/dal/category/read/getAllCategories";
+import DashboardDataProvider from "@/components/provider/DashboardDataProvider";
+import { CategoryProvider } from "@/contexts/CategoryContext";
 
 const aptos = localFont({
   variable: "--font-aptos",
@@ -26,15 +29,21 @@ export const metadata: Metadata = {
   description: "Wellevate Pantry",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const categories = await getAllRoles();
+
   return (
     <html
       lang="en"
       className={`${aptos.variable} ${visby.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar />
-        {children}
+        <CategoryProvider>
+          <DashboardDataProvider categories={categories}>
+            <Navbar />
+            {children}
+          </DashboardDataProvider>
+        </CategoryProvider>
       </body>
     </html>
   );
