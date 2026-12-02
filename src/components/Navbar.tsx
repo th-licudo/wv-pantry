@@ -4,8 +4,13 @@ import { Button } from "./ui/button";
 export default function Navbar() {
   return (
     <nav className="bg-black p-4">
-      <div className="container mx-auto flex items-center justify-end">
-        <div className="flex gap-2">
+      <div className="container mx-auto flex items-center justify-between">
+        <div>
+          <span className="text-white text-lg font-bold">
+            WV Pantry
+          </span>
+        </div>
+        <div className="flex gap-2 justify-end">
           <Button variant="secondary">
             <Plus />
             Add Item
