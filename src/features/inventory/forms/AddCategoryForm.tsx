@@ -12,6 +12,9 @@ import {
 } from "@/features/inventory/schema/CategorySchema";
 import { addCategoryAction } from "@/features/inventory/server/addCategoryAction";
 
+/* Sean Lester Benavides
+Added Category Form */
+
 interface ItemFormProps {
   onSuccessAction?: () => void;
 }
