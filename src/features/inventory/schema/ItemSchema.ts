@@ -1,0 +1,13 @@
+import { z } from "zod";
+
+/* Sean Lester Benavides
+  Created Item Schema for form validation
+*/
+export const ItemSchema = z.object({
+  name: z.string().min(1, { message: "Name is required" }),
+  quantity: z.number().min(1, { message: "Quantity must be at least 1" }),
+  category: z.string().min(1, { message: "Category is required" }),
+  expiration_date: z.date().optional(),
+});
+
+export type ItemFormValues = z.infer<typeof ItemSchema>;
