@@ -16,3 +16,15 @@ export interface ItemDbModel {
   created_at: Date;
   updated_at: Date;
 }
+
+export interface ItemModel {
+  _id: string;
+  name: string;
+  quantity: number;
+  category: ObjectId;
+  expiration_date: Date;
+  created_by: ObjectId;
+  modified_by: ObjectId;
+  created_at: Date;
+  updated_at: Date;
+}

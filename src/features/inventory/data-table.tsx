@@ -22,7 +22,7 @@ interface DataTableProps<TData extends RowData> {
 export function DataTable<TData extends RowData>({
   columns,
   data,
-}: Readonly<DataTableProps<TData>>) {
+}: Readonly<DataTableProps<TData>>) { 
   const table = useTable({
     features,
     data,

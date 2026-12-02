@@ -4,10 +4,15 @@ import AddCategoryDialog from "@/features/inventory/forms/AddCategoryDialog";
 export default function Navbar() {
   return (
     <nav className="bg-black p-4">
-      <div className="container mx-auto flex items-center justify-end">
-        <div className="flex gap-2">
-          <AddItemDialog />
-          <AddCategoryDialog />
+      <div className="container mx-auto flex items-center justify-between">
+        <div>
+          <span className="text-white text-lg font-bold">WV Pantry</span>
+        </div>
+        <div className="container mx-auto flex items-center justify-end">
+          <div className="flex gap-2">
+            <AddItemDialog />
+            <AddCategoryDialog />
+          </div>
         </div>
       </div>
     </nav>
