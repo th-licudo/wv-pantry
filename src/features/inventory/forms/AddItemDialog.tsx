@@ -27,7 +27,7 @@ export default function AddItemDialog() {
           </Button>
         }
       />
-      <DialogContent className="max-h-[98%] sm:max-w-2/3">
+      <DialogContent className="max-h-[98%] sm:max-w-1/3">
         <DialogHeader>
           <DialogTitle>Add New Item</DialogTitle>
         </DialogHeader>
