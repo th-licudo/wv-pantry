@@ -9,16 +9,14 @@ import { ItemModel } from "../../../types/db/item.db-model";
 import { ArrowUpDown } from "lucide-react";
 import EditItemDialog from "./forms/EditItemDialog";
 // import { handleDecrement, handleIncrement } from "./server/action";
+import { handleDelete } from "../../../service/ItemService";
 
-// This type is used to define the shape of our data.
-// You can use a Zod schema here if you want.
-
-// Use `accessor` for data columns and `display` for columns without one.
 const columnHelper = createColumnHelper<DataTableFeatures, ItemModel>();
 
 // Tom Licudo - Created the columns for the DataTable component to be used in the Inventory page. This includes sortable columns for name, category, quantity, and expiration date, as well as a display column for actions that includes an edit button and a delete button. The quantity column also includes buttons to increment and decrement the quantity of the item.
 
 export const columns = columnHelper.columns([
+
   columnHelper.accessor("name", {
     header: ({ column }) => {
       return (
@@ -96,10 +94,11 @@ export const columns = columnHelper.columns([
     id: "actions",
     header: "Actions",
     cell: ({ row }) => (
+
+  
       <div className="flex gap-2">
         <EditItemDialog data={row.original} />
-
-        <Button variant="destructive">
+        <Button variant="destructive" onClick={()=>handleDelete(row.original._id)}> {/*Jeorgie: Apply the delete functionality on the button */}
           <Trash2 />
         </Button>
       </div>
