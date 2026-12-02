@@ -1,5 +1,5 @@
 import { type Db, type Document } from "mongodb";
-import { connectDB } from "../../../lib/mongo";
+import { connectDB } from "../mongo";
 
 export async function getDatabase(): Promise<Db> {
   const client = await connectDB();
