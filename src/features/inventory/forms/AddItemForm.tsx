@@ -1,0 +1,89 @@
+"use client";
+
+import {
+  ItemFormValues,
+  ItemSchema,
+} from "@/features/inventory/schema/ItemSchema";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import { Loader2Icon } from "lucide-react";
+import { addItemAction } from "@/features/inventory/server/addItemAction";
+import { toast } from "sonner";
+import { FormDate, FormInput, FormNumberInput } from "@/components/ui/form-ui";
+
+interface ItemFormProps {
+  onSuccessAction?: () => void;
+}
+
+export default function AddItemForm({ onSuccessAction }: ItemFormProps) {
+  const form = useForm({
+    resolver: zodResolver(ItemSchema),
+    defaultValues: {
+      name: "",
+      quantity: 0,
+      category: "",
+      expiration_date: undefined,
+    },
+  });
+  const { isSubmitting } = form.formState;
+
+  const onSubmit = async (data: ItemFormValues): Promise<void> => {
+    try {
+      const result = await addItemAction(data);
+      if (result.success) {
+        toast.success(result.message);
+        onSuccessAction?.();
+      } else {
+        toast.error(result.error);
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to add item");
+    }
+  };
+
+  return (
+    <form onSubmit={form.handleSubmit(onSubmit)}>
+      <div>
+        <FormInput
+          control={form.control}
+          name="name"
+          label="Item Name"
+          placeholder="Enter item name"
+          disabled={isSubmitting}
+        />
+        <FormInput
+          control={form.control}
+          name="category"
+          label="Category"
+          placeholder="Enter Category"
+          disabled={isSubmitting}
+        />
+        <FormNumberInput
+          control={form.control}
+          name="quantity"
+          label="Quantity"
+          placeholder="Enter quantity"
+          disabled={isSubmitting}
+        />
+
+        <FormDate
+          control={form.control}
+          name="expiration_date"
+          label="Expiration Date"
+          placeholder="Select a date"
+          disabled={isSubmitting}
+        />
+      </div>
+      <div className="mt-6 flex w-full items-center justify-end gap-2">
+        <Button type="button" onClick={onSuccessAction} disabled={isSubmitting}>
+          Close
+        </Button>
+        <Button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? <Loader2Icon /> : "Submit"}
+        </Button>
+      </div>
+    </form>
+  );
+}

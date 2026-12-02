@@ -1,37 +1,34 @@
 "use client";
 
-import {
-  ItemFormValues,
-  ItemSchema,
-} from "@/features/inventory/schema/ItemSchema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Loader2Icon } from "lucide-react";
-import { addItemAction } from "@/features/inventory/server/addItemAction";
 import { toast } from "sonner";
-import { FormDate, FormInput, FormNumberInput } from "@/components/ui/form-ui";
+import { FormInput, FormNumberInput } from "@/components/ui/form-ui";
+import {
+  CategoryFormValues,
+  CategorySchema,
+} from "@/features/inventory/schema/CategorySchema";
+import { addCategoryAction } from "@/features/inventory/server/addCategoryAction";
 
 interface ItemFormProps {
   onSuccessAction?: () => void;
 }
 
-export default function AddItemsForms({ onSuccessAction }: ItemFormProps) {
+export default function AddCategoryForm({ onSuccessAction }: ItemFormProps) {
   const form = useForm({
-    resolver: zodResolver(ItemSchema),
+    resolver: zodResolver(CategorySchema),
     defaultValues: {
       name: "",
-      quantity: 0,
-      category: "",
-      expiration_date: undefined,
+      threshold: 0,
     },
   });
   const { isSubmitting } = form.formState;
 
-  const onSubmit = async (data: ItemFormValues): Promise<void> => {
+  const onSubmit = async (data: CategoryFormValues): Promise<void> => {
     try {
-      console.log("Pressed submit");
-      const result = await addItemAction(data);
+      const result = await addCategoryAction(data);
       if (result.success) {
         toast.success(result.message);
         onSuccessAction?.();
@@ -50,30 +47,16 @@ export default function AddItemsForms({ onSuccessAction }: ItemFormProps) {
         <FormInput
           control={form.control}
           name="name"
-          label="Item Name"
+          label="Category Name"
           placeholder="Enter item name"
           disabled={isSubmitting}
         />
-        <FormInput
-          control={form.control}
-          name="category"
-          label="Category"
-          placeholder="Enter Category"
-          disabled={isSubmitting}
-        />
+
         <FormNumberInput
           control={form.control}
-          name="quantity"
-          label="Quantity"
-          placeholder="Enter quantity"
-          disabled={isSubmitting}
-        />
-
-        <FormDate
-          control={form.control}
-          name="expiration_date"
-          label="Expiration Date"
-          placeholder="Select a date"
+          name="threshold"
+          label="Threshold"
+          placeholder="Enter threshold"
           disabled={isSubmitting}
         />
       </div>

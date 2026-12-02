@@ -7,11 +7,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import AddItemsForms from "@/features/inventory/forms/AddItemsForms";
+import AddCategoryForm from "@/features/inventory/forms/AddCategoryForm";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 
-export default function AddItemsDialog() {
+export default function AddCategoryDialog() {
   const [open, setOpen] = useState(false);
 
   return (
@@ -19,7 +19,7 @@ export default function AddItemsDialog() {
       <DialogTrigger>
         <Button variant="secondary">
           <Plus />
-          Add Item
+          Add Category
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[98%] sm:max-w-2/3">
@@ -27,7 +27,7 @@ export default function AddItemsDialog() {
           <DialogTitle>Add New Item</DialogTitle>
         </DialogHeader>
 
-        <AddItemsForms onSuccessAction={() => setOpen(false)} />
+        <AddCategoryForm onSuccessAction={() => setOpen(false)} />
       </DialogContent>
     </Dialog>
   );

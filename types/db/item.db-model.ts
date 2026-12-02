@@ -9,7 +9,7 @@ export interface ItemDbModel {
   _id: ObjectId;
   name: string;
   quantity: number;
-  category: ObjectId;
+  category: ObjectId | string;
   expiration_date: Date | null;
   created_by: ObjectId | null;
   modified_by: ObjectId | null;
