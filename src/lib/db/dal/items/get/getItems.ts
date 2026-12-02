@@ -50,7 +50,7 @@ export const getGroceryItems = async (): Promise<ItemModel[]> => {
   const collection = await getCollection<ItemDbModel>(DbCollections.ITEMS);
 
   const pipeline = [
-    { $match: {} },
+    { $match: { expiration_date: { $exists: true, $ne: null } } },
     {
       $lookup: {
         from: DbCollections.CATEGORIES,
