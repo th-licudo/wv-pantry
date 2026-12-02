@@ -12,6 +12,7 @@ export const createItems = async (
 
     const result = await collection.insertOne(itemDocument);
 
+    console.log("hello world");
     return {
       success: true,
       locationId: result.insertedId.toString(),
