@@ -9,9 +9,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Loader2Icon } from "lucide-react";
 import { toast } from "sonner";
-import { FormDate, FormInput, FormNumberInput } from "@/components/ui/form-ui";
+import {
+  FormCombobox,
+  FormDate,
+  FormInput,
+  FormNumberInput,
+} from "@/components/ui/form-ui";
 import { ItemModel } from "../../../../types/db/item.db-model";
 import { editItemAction } from "../server/editItemAction";
+import { useCategoriesContext } from "@/contexts/CategoryContext";
 
 interface ItemFormProps {
   data: ItemModel;
@@ -19,6 +25,7 @@ interface ItemFormProps {
 }
 
 export default function EditItemForm({ data, onSuccessAction }: ItemFormProps) {
+  const { categories } = useCategoriesContext();
   const form = useForm({
     resolver: zodResolver(EditItemSchema),
     defaultValues: {
@@ -26,6 +33,7 @@ export default function EditItemForm({ data, onSuccessAction }: ItemFormProps) {
       name: data.name,
       quantity: data.quantity,
       category: data.category,
+      threshold: data.threshold || 0,
       expiration_date: data.expiration_date || null || undefined,
     },
   });
@@ -56,11 +64,15 @@ export default function EditItemForm({ data, onSuccessAction }: ItemFormProps) {
           placeholder="Enter item name"
           disabled={isSubmitting}
         />
-        <FormInput
+        <FormCombobox
           control={form.control}
           name="category"
           label="Category"
-          placeholder="Enter Category"
+          placeholder="Select Category"
+          options={categories.map((cat) => ({
+            key: cat._id.toString(),
+            label: cat.name,
+          }))}
           disabled={isSubmitting}
         />
         <FormNumberInput
@@ -68,6 +80,14 @@ export default function EditItemForm({ data, onSuccessAction }: ItemFormProps) {
           name="quantity"
           label="Quantity"
           placeholder="Enter quantity"
+          disabled={isSubmitting}
+        />
+
+        <FormNumberInput
+          control={form.control}
+          name="threshold"
+          label="Threshold"
+          placeholder="Enter threshold"
           disabled={isSubmitting}
         />
 

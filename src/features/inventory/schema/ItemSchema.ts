@@ -8,6 +8,7 @@ export const ItemSchema = z.object({
   quantity: z.number().min(1, { message: "Quantity must be at least 1" }),
   category: z.string().min(1, { message: "Category is required" }),
   expiration_date: z.date().optional(),
+  threshold: z.number().min(1, { message: "Threshold must be at least 1" }),
 });
 
 export const EditItemSchema = z.object({
@@ -16,6 +17,7 @@ export const EditItemSchema = z.object({
   quantity: z.number().min(1, { message: "Quantity must be at least 1" }),
   category: z.string().min(1, { message: "Category is required" }),
   expiration_date: z.date().optional(),
+  threshold: z.number().min(1, { message: "Threshold must be at least 1" }),
 });
 
 export type ItemFormValues = z.infer<typeof ItemSchema>;

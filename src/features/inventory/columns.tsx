@@ -4,6 +4,7 @@ import { createColumnHelper } from "@tanstack/react-table";
 
 import { type DataTableFeatures } from "./data-table-features";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { ItemModel } from "../../../types/db/item.db-model";
 import { ArrowUpDown } from "lucide-react";
@@ -16,7 +17,6 @@ const columnHelper = createColumnHelper<DataTableFeatures, ItemModel>();
 // Tom Licudo - Created the columns for the DataTable component to be used in the Inventory page. This includes sortable columns for name, category, quantity, and expiration date, as well as a display column for actions that includes an edit button and a delete button. The quantity column also includes buttons to increment and decrement the quantity of the item.
 
 export const columns = columnHelper.columns([
-
   columnHelper.accessor("name", {
     header: ({ column }) => {
       return (
@@ -56,6 +56,10 @@ export const columns = columnHelper.columns([
       );
     },
     cell: ({ row }) => {
+      const quantity = row.original.quantity;
+      const threshold = row.original.threshold;
+
+      const lowStock = quantity <= threshold;
       return (
         <div
           className="flex gap-4 item-center
@@ -72,6 +76,11 @@ export const columns = columnHelper.columns([
             <Button variant="destructive" size="icon">
               <Minus />
             </Button>
+          </div>
+
+          <div className="flex items-center justify-center">
+            {lowStock && <Badge variant="default" className="bg-warning
+            ">Low Stock</Badge>}
           </div>
         </div>
       );
@@ -94,11 +103,14 @@ export const columns = columnHelper.columns([
     id: "actions",
     header: "Actions",
     cell: ({ row }) => (
-
-  
       <div className="flex gap-2">
         <EditItemDialog data={row.original} />
-        <Button variant="destructive" onClick={()=>handleDelete(row.original._id)}> {/*Jeorgie: Apply the delete functionality on the button */}
+        <Button
+          variant="destructive"
+          onClick={() => handleDelete(row.original._id)}
+        >
+          {" "}
+          {/*Jeorgie: Apply the delete functionality on the button */}
           <Trash2 />
         </Button>
       </div>

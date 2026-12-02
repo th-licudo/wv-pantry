@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import { getAllRoles } from "@/lib/db/dal/category/read/getAllCategories";
 import DashboardDataProvider from "@/components/provider/DashboardDataProvider";
 import { CategoryProvider } from "@/contexts/CategoryContext";
+import { Toaster } from "sonner";
 
 const aptos = localFont({
   variable: "--font-aptos",
@@ -40,6 +41,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <CategoryProvider>
           <DashboardDataProvider categories={categories}>
+            <Toaster />
             <Navbar />
             {children}
           </DashboardDataProvider>

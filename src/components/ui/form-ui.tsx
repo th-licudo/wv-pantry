@@ -394,34 +394,36 @@ export function FormCombobox<T extends FieldValues>({
             </label>
             <div className="flex items-center gap-1.5">
               <Popover open={open} onOpenChange={setOpen} modal>
-                <PopoverTrigger>
-                  <Button
-                    variant={"outline"}
-                    aria-haspopup="listbox"
-                    aria-expanded={open}
-                    disabled={disabled}
-                    className={cn(
-                      "w-full justify-between",
-                      !field.value && "text-muted-foreground",
-                      error && "border-destructive",
-                    )}
-                  >
-                    <div className="flex items-center">
-                      {startadornment && (
-                        <span className="text-muted-foreground flex items-center [&>svg]:size-4">
-                          {startadornment}
-                        </span>
+                <PopoverTrigger
+                  render={
+                    <Button
+                      variant={"outline"}
+                      aria-haspopup="listbox"
+                      aria-expanded={open}
+                      disabled={disabled}
+                      className={cn(
+                        "w-full justify-between",
+                        !field.value && "text-muted-foreground",
+                        error && "border-destructive",
                       )}
-                      {field.value
-                        ? options.find((option) => option.key === field.value)
-                            ?.label
-                        : placeholder}
-                    </div>
-                    {!disabled && (
-                      <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                    )}
-                  </Button>
-                </PopoverTrigger>
+                    >
+                      <div className="flex items-center">
+                        {startadornment && (
+                          <span className="text-muted-foreground flex items-center [&>svg]:size-4">
+                            {startadornment}
+                          </span>
+                        )}
+                        {field.value
+                          ? options.find((option) => option.key === field.value)
+                              ?.label
+                          : placeholder}
+                      </div>
+                      {!disabled && (
+                        <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                      )}
+                    </Button>
+                  }
+                ></PopoverTrigger>
                 <PopoverContent
                   align="start"
                   className="w-[--radix-popover-trigger-width] p-0"

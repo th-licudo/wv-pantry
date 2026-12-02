@@ -33,6 +33,7 @@ export default function AddItemForm({ onSuccessAction }: ItemFormProps) {
       quantity: 0,
       category: "",
       expiration_date: undefined,
+      threshold: 0,
     },
   });
   const { isSubmitting } = form.formState;
@@ -80,6 +81,13 @@ export default function AddItemForm({ onSuccessAction }: ItemFormProps) {
           name="quantity"
           label="Quantity"
           placeholder="Enter quantity"
+          disabled={isSubmitting}
+        />
+        <FormNumberInput
+          control={form.control}
+          name="threshold"
+          label="Threshold"
+          placeholder="Enter threshold"
           disabled={isSubmitting}
         />
 

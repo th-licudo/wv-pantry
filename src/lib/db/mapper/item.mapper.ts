@@ -15,6 +15,7 @@ export const itemMapper = {
       name: formData.name,
       category: new ObjectId(formData.category),
       quantity: formData.quantity,
+      threshold: formData.threshold,
       expiration_date: formData.expiration_date
         ? formData.expiration_date
         : null,
@@ -31,8 +32,9 @@ export const editItemMapper = {
     return {
       _id: new ObjectId(formData._id),
       name: formData.name,
-      category: formData.category,
+      category: new ObjectId(formData.category),
       quantity: formData.quantity,
+      threshold: formData.threshold || 0,
       expiration_date: formData.expiration_date
         ? formData.expiration_date
         : null,
