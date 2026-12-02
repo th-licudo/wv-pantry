@@ -274,23 +274,26 @@ export const FormDate: FormControlFunction = (props) => {
     <FormBase {...props}>
       {(field) => (
         <Popover open={open} onOpenChange={setOpen}>
-          <PopoverTrigger disabled={field.disabled}>
-            <Button
-              variant={"outline"}
-              disabled={field.disabled}
-              className={cn(
-                "text-muted-foreground hover:bg-accent hover:text-foreground w-full justify-start font-normal active:bg-transparent",
-                field.value && "text-foreground",
-                field["aria-invalid"] && "border-destructive",
-              )}
-              data-invalid={field["aria-invalid"]}
-            >
-              <CalendarDays />
-              {field.value
-                ? format(field.value, "dd-MM-yyyy")
-                : field.placeholder || "Select a date"}
-            </Button>
-          </PopoverTrigger>
+          <PopoverTrigger
+            disabled={field.disabled}
+            render={
+              <Button
+                variant={"outline"}
+                disabled={field.disabled}
+                className={cn(
+                  "text-muted-foreground hover:bg-accent hover:text-foreground w-full justify-start font-normal active:bg-transparent",
+                  field.value && "text-foreground",
+                  field["aria-invalid"] && "border-destructive",
+                )}
+                data-invalid={field["aria-invalid"]}
+              >
+                <CalendarDays />
+                {field.value
+                  ? format(field.value, "dd-MM-yyyy")
+                  : field.placeholder || "Select a date"}
+              </Button>
+            }
+          />
 
           <PopoverContent className="w-auto overflow-hidden p-0" align="start">
             <Calendar

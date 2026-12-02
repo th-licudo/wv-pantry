@@ -4,15 +4,10 @@ import { createColumnHelper } from "@tanstack/react-table";
 
 import { type DataTableFeatures } from "./data-table-features";
 import { Button } from "@/components/ui/button";
-import { Pencil, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { ItemModel } from "../../../types/db/item.db-model";
-import { DialogContent, DialogHeader } from "@/components/ui/dialog";
-import {
-  Dialog,
-  DialogTrigger,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
+
+import EditItemDialog from "./forms/EditItemDialog";
 
 // This type is used to define the shape of our data.
 // You can use a Zod schema here if you want.
@@ -36,24 +31,9 @@ export const columns = columnHelper.columns([
   columnHelper.display({
     id: "actions",
     header: "Actions",
-    cell: () => (
+    cell: ({ row }) => (
       <div className="flex gap-2">
-        <Dialog>
-          <DialogTrigger>
-            {" "}
-            <Button variant="outline">
-              <Pencil />
-            </Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Edit Item</DialogTitle>
-              <DialogDescription>
-                Make changes to the item details below.
-              </DialogDescription>
-            </DialogHeader>
-          </DialogContent>
-        </Dialog>
+        <EditItemDialog data={row.original} />
 
         <Button variant="destructive">
           <Trash2 />

@@ -10,7 +10,7 @@ export interface ItemDbModel {
   name: string;
   quantity: number;
   category: ObjectId | string;
-  expiration_date: Date | null;
+  expiration_date?: Date | null;
   created_by: ObjectId | null;
   modified_by: ObjectId | null;
   created_at: Date;
@@ -21,10 +21,10 @@ export interface ItemModel {
   _id: string;
   name: string;
   quantity: number;
-  category: ObjectId;
-  expiration_date: Date;
-  created_by: ObjectId;
-  modified_by: ObjectId;
+  category: string;
+  expiration_date?: Date | null;
+  created_by: ObjectId | null;
+  modified_by: ObjectId | null;
   created_at: Date;
   updated_at: Date;
 }

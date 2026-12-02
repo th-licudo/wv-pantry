@@ -6,7 +6,7 @@ export default function Navbar() {
     <nav className="bg-black p-4">
       <div className="container mx-auto flex items-center justify-between">
         <div>
-          <span className="text-white text-lg font-bold">WV Pantry</span>
+          <span className="text-white text-lg font-bold text-nowrap">WV Pantry</span>
         </div>
         <div className="container mx-auto flex items-center justify-end">
           <div className="flex gap-2">
