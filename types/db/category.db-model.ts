@@ -1,7 +1,7 @@
 import { ObjectId } from "mongodb";
 
 /* 
-  Sean Benavides 
+  Sean Lester Benavides 
   Created Category DB Model 
 */
 
