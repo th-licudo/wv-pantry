@@ -1,8 +1,11 @@
+import clientPromise from "@/lib/mongodb";
 import { type Db, type Document } from "mongodb";
-import { connectDB } from "../mongo";
+
+/* Sean Lester Benavides 
+ Setup DB connection */
 
 export async function getDatabase(): Promise<Db> {
-  const client = await connectDB();
+  const client = await clientPromise;
   return client.db(process.env.MONGODB_NAME);
 }
 
