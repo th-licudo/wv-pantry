@@ -15,7 +15,6 @@ import {
   FormDate,
   FormInput,
   FormNumberInput,
-  FormSelect,
 } from "@/components/ui/form-ui";
 import { useCategoriesContext } from "@/contexts/CategoryContext";
 
