@@ -1,0 +1,18 @@
+import { ObjectId } from "mongodb";
+
+/* 
+  Sean Lester Benavides 
+  Created Item DB Model 
+*/
+
+export interface ItemDbModel {
+  _id: ObjectId;
+  name: string;
+  quantity: number;
+  category: ObjectId;
+  expiration_date: Date;
+  created_by: ObjectId;
+  modified_by: ObjectId;
+  created_at: Date;
+  updated_at: Date;
+}
