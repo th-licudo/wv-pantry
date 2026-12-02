@@ -11,6 +11,7 @@ import { Loader2Icon } from "lucide-react";
 import { addItemAction } from "@/features/inventory/server/addItemAction";
 import { toast } from "sonner";
 import {
+  FormCombobox,
   FormDate,
   FormInput,
   FormNumberInput,
@@ -63,7 +64,7 @@ export default function AddItemForm({ onSuccessAction }: ItemFormProps) {
           disabled={isSubmitting}
         />
 
-        <FormSelect
+        <FormCombobox
           control={form.control}
           name="category"
           label="Category"
