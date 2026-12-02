@@ -5,6 +5,7 @@ import { getGroceryItems, getItems } from "@/lib/db/dal/items/get/getItems";
 
 export default async function DemoPage() {
   const items = await getItems();
+  console.log(items);
   const groceryItems = await getGroceryItems();
 
   return (
