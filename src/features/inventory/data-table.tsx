@@ -1,5 +1,7 @@
 "use client";
 
+// Tom Licudo - Created the DataTable component to be used in the Inventory page. This component is a wrapper around the TanStack Table library and provides a simple interface for displaying data in a table format.
+
 import {
   useTable,
   type ColumnDef,

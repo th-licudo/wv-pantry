@@ -8,8 +8,7 @@ import {
 import { editItem } from "@/lib/db/dal/items/patch/editItem";
 import { editItemMapper } from "@/lib/db/mapper/item.mapper";
 
-/* Tom Licudo
-Created Edit Item Server Action */
+// Tom Licudo - Created the edit functionality of the items
 
 export const editItemAction = async (formData: EditItemFormValues) => {
   try {
