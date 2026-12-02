@@ -25,7 +25,7 @@ export default function EditItemDialog({ data }: { data: ItemModel }) {
           </Button>
         }
       />
-      <DialogContent className="max-h-[98%] sm:max-w-2/3">
+      <DialogContent className="max-h-[98%]">
         <DialogHeader>
           <DialogTitle>Edit Item</DialogTitle>
         </DialogHeader>

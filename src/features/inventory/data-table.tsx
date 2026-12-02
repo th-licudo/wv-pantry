@@ -1,7 +1,12 @@
 "use client";
 
-import { useTable, type ColumnDef, type RowData } from "@tanstack/react-table";
-
+import {
+  useTable,
+  type ColumnDef,
+  type RowData,
+  type SortingState,
+} from "@tanstack/react-table";
+import * as React from "react";
 import {
   Table,
   TableBody,
@@ -22,11 +27,17 @@ interface DataTableProps<TData extends RowData> {
 export function DataTable<TData extends RowData>({
   columns,
   data,
-}: Readonly<DataTableProps<TData>>) { 
+}: Readonly<DataTableProps<TData>>) {
+  const [sorting, setSorting] = React.useState<SortingState>([]);
+
   const table = useTable({
     features,
     data,
     columns,
+    onSortingChange: setSorting,
+    state: {
+      sorting,
+    },
   });
 
   return (
@@ -35,10 +46,10 @@ export function DataTable<TData extends RowData>({
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
+              <TableRow key={headerGroup.id} className="bg-muted *:px-4">
                 {headerGroup.headers.map((header) => {
                   return (
-                    <TableHead key={header.id}>
+                    <TableHead className="font-bold" key={header.id}>
                       {header.isPlaceholder ? null : (
                         <table.FlexRender header={header} />
                       )}
@@ -52,6 +63,7 @@ export function DataTable<TData extends RowData>({
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
                 <TableRow
+                  className="*:px-7"
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
                 >
@@ -75,7 +87,7 @@ export function DataTable<TData extends RowData>({
           </TableBody>
         </Table>
       </div>
-      <div className="flex items-center justify-end space-x-2 py-4">
+      <div className="flex items-center justify-end space-x-2 p-4">
         <Button
           variant="outline"
           size="sm"

@@ -281,7 +281,7 @@ export const FormDate: FormControlFunction = (props) => {
                 variant={"outline"}
                 disabled={field.disabled}
                 className={cn(
-                  "text-muted-foreground hover:bg-accent hover:text-foreground w-full justify-start font-normal active:bg-transparent",
+                  "text-muted-foreground 2xl:text-base hover:bg-accent hover:text-foreground w-full justify-start font-normal active:bg-transparent",
                   field.value && "text-foreground",
                   field["aria-invalid"] && "border-destructive",
                 )}

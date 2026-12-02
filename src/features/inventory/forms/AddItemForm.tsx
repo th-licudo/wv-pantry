@@ -45,7 +45,7 @@ export default function AddItemForm({ onSuccessAction }: ItemFormProps) {
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
-      <div>
+      <div className="grid gap-4 py-4">
         <FormInput
           control={form.control}
           name="name"

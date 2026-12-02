@@ -24,9 +24,9 @@ export default function AddCategoryDialog() {
           </Button>
         }
       />
-      <DialogContent className="max-h-[98%] sm:max-w-2/3">
+      <DialogContent className="max-h-[98%]">
         <DialogHeader>
-          <DialogTitle>Add New Item</DialogTitle>
+          <DialogTitle>Add New Category</DialogTitle>
         </DialogHeader>
 
         <AddCategoryForm onSuccessAction={() => setOpen(false)} />

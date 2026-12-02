@@ -6,7 +6,9 @@ export default function Navbar() {
     <nav className="bg-black p-4">
       <div className="container mx-auto flex items-center justify-between">
         <div>
-          <span className="text-white text-lg text-nowrap font-bold font-heading">WV Pantry</span>
+          <span className="text-white text-2xl text-nowrap font-bold font-heading">
+            Wellevate Pantry
+          </span>
         </div>
         <div className="container mx-auto flex items-center justify-end">
           <div className="flex gap-2">
