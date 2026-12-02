@@ -1,0 +1,249 @@
+/* Design-system color styles (Figma tokens - figma-export-styles.json)
+   Single source of truth for palette tokens. Imported by globals.css.
+
+   Chart/Lighter Fill   = 10% opacity of the stage's true color
+   Chart/Lighter Stroke = 30% opacity of the stage's true color */
+
+@theme inline {
+  /* Primary */
+  --color-primary-black: #060606;
+  --color-primary-white: #fdfdfd;
+
+  /* Accent ramp */
+  --color-accent-1: #fefefe;
+  --color-accent-2: #fbfbfb;
+  --color-accent-3: #f2f2f2;
+  --color-accent-4: #d9d9d9;
+  --color-accent-5: #b6b6b6;
+  --color-accent-5-500: #a5a5a5;
+  --color-accent-5-800: #717171;
+  --color-accent-6: #4d4d4d;
+  --color-accent-7: #454545;
+  --color-accent-8: #262626;
+  --color-accent-9: #222222;
+  --color-accent-10: #1a1a1a;
+  --color-accent-11: #171717;
+  --color-accent-12: #0a0a0a;
+  --color-accent-blue-500: #006bff;
+
+  /* Chart / pipeline stages (order = STAGE_BUCKETS) */
+  --color-stage-1: #0b6a6a; /* identified */
+  --color-stage-2: #1d4459; /* contacted */
+  --color-stage-3: #009696; /* reaction */
+  --color-stage-4: #ffcc24; /* onboarded */
+  --color-stage-5: #ff9e00; /* quote_sent */
+  --color-stage-6: #ff5500; /* advisory */
+  --color-stage-7: #137333; /* closed */
+  --color-stage-8: #d9d9d9; /* lost */
+
+  /* Lighter Fill - 10% of the true stage color */
+  --color-stage-1-fill: color-mix(in srgb, #0b6a6a 10%, transparent);
+  --color-stage-2-fill: color-mix(in srgb, #1d4459 10%, transparent);
+  --color-stage-3-fill: color-mix(in srgb, #009696 10%, transparent);
+  --color-stage-4-fill: color-mix(in srgb, #ffcc24 10%, transparent);
+  --color-stage-5-fill: color-mix(in srgb, #ff9e00 10%, transparent);
+  --color-stage-6-fill: color-mix(in srgb, #ff5500 10%, transparent);
+  --color-stage-7-fill: color-mix(in srgb, #137333 10%, transparent);
+  --color-stage-8-fill: color-mix(in srgb, #d9d9d9 10%, transparent);
+
+  /* Lighter Stroke - 30% of the true stage color */
+  --color-stage-1-stroke: color-mix(in srgb, #0b6a6a 30%, transparent);
+  --color-stage-2-stroke: color-mix(in srgb, #1d4459 30%, transparent);
+  --color-stage-3-stroke: color-mix(in srgb, #009696 30%, transparent);
+  --color-stage-4-stroke: color-mix(in srgb, #ffcc24 30%, transparent);
+  --color-stage-5-stroke: color-mix(in srgb, #ff9e00 30%, transparent);
+  --color-stage-6-stroke: color-mix(in srgb, #ff5500 30%, transparent);
+  --color-stage-7-stroke: color-mix(in srgb, #137333 30%, transparent);
+  --color-stage-8-stroke: color-mix(in srgb, #d9d9d9 30%, transparent);
+
+  /* Semantic tokens */
+  --color-positive: #137333;
+  --color-negative: #c5221f;
+  --color-warning: #e0a331;
+  --color-positive-fill: #e6f4ea;
+  --color-negative-fill: #fce8e6;
+  --color-warning-fill: #fef7e0;
+  --color-positive-disabled: #b9d5c2;
+  --color-negative-disabled: #eebdbc;
+  --color-negative-disabled-dark: #853332;
+  --color-stalled: #dd6b20;
+
+  /* Badge / Lifecycle */
+  --color-lead: #016de1;
+  --color-lead-fill: #cae0f7;
+  --color-client: #007c7d;
+  --color-opportunity: #fccb57;
+  --color-opportunity-foreground: #c19836;
+  --color-churned: #c93700;
+
+  /* Badge / Lead source */
+  --color-source-manual: #545459;
+  --color-source-manual-fill: #f4f4f5;
+  --color-source-website: #0f172a;
+  --color-source-website-fill: #f8fafc;
+  --color-source-linkedin: #0a66c2;
+  --color-source-linkedin-fill: #f0f7ff;
+  --color-source-csv: #d97706;
+  --color-source-csv-fill: #fffbeb;
+  --color-source-console: #fdfdfd;
+  --color-source-console-fill: #1e293b;
+
+  /* Badge / Activity */
+  --color-activity-call: #2b6cb0;
+  --color-activity-call-fill: #ebf8ff;
+  --color-activity-email: #1a365d;
+  --color-activity-email-fill: #ebf4ff;
+  --color-activity-meeting: #dd6b20;
+  --color-activity-meeting-fill: #fffaf0;
+
+  /* Badge / Other */
+  --color-win-rate: #234e52;
+  --color-win-rate-fill: #e6fffa;
+  --color-top-performer: #6742e4;
+  --color-top-performer-fill: #efeaff;
+  --color-associated: #4a5568;
+  --color-associated-fill: #edf2f7;
+}
+
+/* Reusable badge classes.
+   One shared shape (`badge`) plus a tint variant per token. Variants only set
+   --badge-color / --badge-fill, so every badge is `class="badge badge-<token>"`
+   and no component hard-codes a hex again. Default fill/stroke follow the
+   10% / 30% rule from the Figma chart styles. */
+
+@utility badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-inline: 0.5rem;
+  padding-block: 0.125rem;
+  border-radius: var(--radius-md);
+  border: 1px solid
+    var(--badge-stroke, color-mix(in srgb, var(--badge-color) 30%, transparent));
+  background-color: var(
+    --badge-fill,
+    color-mix(in srgb, var(--badge-color) 10%, transparent)
+  );
+  color: var(--badge-text, var(--badge-color));
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+/* Solid variant - true color as the fill (lifecycle pills) */
+@utility badge-solid {
+  --badge-stroke: var(--badge-color);
+  --badge-fill: var(--badge-color);
+  --badge-text: var(--badge-on-color, var(--color-primary-white));
+}
+
+/* Pipeline stages */
+@utility badge-stage-1 {
+  --badge-color: var(--color-stage-1);
+}
+@utility badge-stage-2 {
+  --badge-color: var(--color-stage-2);
+}
+@utility badge-stage-3 {
+  --badge-color: var(--color-stage-3);
+}
+@utility badge-stage-4 {
+  --badge-color: var(--color-stage-4);
+  --badge-text: #d1a000;
+}
+@utility badge-stage-5 {
+  --badge-color: var(--color-stage-5);
+}
+@utility badge-stage-6 {
+  --badge-color: var(--color-stage-6);
+}
+@utility badge-stage-7 {
+  --badge-color: var(--color-stage-7);
+}
+@utility badge-stage-8 {
+  --badge-color: var(--color-stage-8);
+  --badge-text: var(--color-accent-6);
+}
+
+/* Lifecycle */
+@utility badge-lead {
+  --badge-color: var(--color-lead);
+}
+@utility badge-opportunity {
+  --badge-color: var(--color-opportunity);
+  --badge-on-color: var(--color-primary-black);
+  --badge-text: #8a6300;
+}
+@utility badge-client {
+  --badge-color: var(--color-client);
+}
+@utility badge-churned {
+  --badge-color: var(--color-churned);
+}
+
+/* Semantic */
+@utility badge-positive {
+  --badge-color: var(--color-positive);
+  --badge-fill: var(--color-positive-fill);
+}
+@utility badge-negative {
+  --badge-color: var(--color-negative);
+  --badge-fill: var(--color-negative-fill);
+}
+@utility badge-warning {
+  --badge-color: var(--color-warning);
+  --badge-fill: var(--color-warning-fill);
+}
+
+/* Lead source */
+@utility badge-source-manual {
+  --badge-color: var(--color-source-manual);
+  --badge-fill: var(--color-source-manual-fill);
+}
+@utility badge-source-website {
+  --badge-color: var(--color-source-website);
+  --badge-fill: var(--color-source-website-fill);
+}
+@utility badge-source-linkedin {
+  --badge-color: var(--color-source-linkedin);
+  --badge-fill: var(--color-source-linkedin-fill);
+}
+@utility badge-source-csv {
+  --badge-color: var(--color-source-csv);
+  --badge-fill: var(--color-source-csv-fill);
+}
+@utility badge-source-console {
+  --badge-color: var(--color-source-console);
+  --badge-fill: var(--color-source-console-fill);
+  --badge-stroke: var(--color-source-console-fill);
+}
+
+/* Activity */
+@utility badge-activity-call {
+  --badge-color: var(--color-activity-call);
+  --badge-fill: var(--color-activity-call-fill);
+}
+@utility badge-activity-email {
+  --badge-color: var(--color-activity-email);
+  --badge-fill: var(--color-activity-email-fill);
+}
+@utility badge-activity-meeting {
+  --badge-color: var(--color-activity-meeting);
+  --badge-fill: var(--color-activity-meeting-fill);
+}
+
+/* Other */
+@utility badge-win-rate {
+  --badge-color: var(--color-win-rate);
+  --badge-fill: var(--color-win-rate-fill);
+}
+@utility badge-top-performer {
+  --badge-color: var(--color-top-performer);
+  --badge-fill: var(--color-top-performer-fill);
+}
+@utility badge-associated {
+  --badge-color: var(--color-associated);
+  --badge-fill: var(--color-associated-fill);
+}
