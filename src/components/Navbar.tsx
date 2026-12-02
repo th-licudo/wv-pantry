@@ -1,24 +1,18 @@
-import { Plus } from "lucide-react";
-import { Button } from "./ui/button";
+import AddItemDialog from "@/features/inventory/forms/AddItemDialog";
+import AddCategoryDialog from "@/features/inventory/forms/AddCategoryDialog";
 
 export default function Navbar() {
   return (
     <nav className="bg-black p-4">
       <div className="container mx-auto flex items-center justify-between">
         <div>
-          <span className="text-white text-lg font-bold">
-            WV Pantry
-          </span>
+          <span className="text-white text-lg font-bold">WV Pantry</span>
         </div>
-        <div className="flex gap-2 justify-end">
-          <Button variant="secondary">
-            <Plus />
-            Add Item
-          </Button>
-          <Button variant="secondary">
-            <Plus />
-            Create Category
-          </Button>
+        <div className="container mx-auto flex items-center justify-end">
+          <div className="flex gap-2">
+            <AddItemDialog />
+            <AddCategoryDialog />
+          </div>
         </div>
       </div>
     </nav>

@@ -9,8 +9,8 @@ export interface CategoryDbModel {
   _id: ObjectId;
   name: string;
   threshold: number;
-  created_by: ObjectId;
-  modified_by: ObjectId;
+  created_by: ObjectId | null;
+  modified_by: ObjectId | null;
   created_at: Date;
   updated_at: Date;
 }
