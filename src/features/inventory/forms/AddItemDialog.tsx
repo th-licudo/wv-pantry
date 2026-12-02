@@ -11,6 +11,9 @@ import AddItemsForm from "@/features/inventory/forms/AddItemForm";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 
+/* Sean Lester Benavides
+Added Item Dialog */
+
 export default function AddItemDialog() {
   const [open, setOpen] = useState(false);
 

@@ -2,6 +2,9 @@ import { DbCollections } from "@/lib/enum/DbCollections";
 import { ItemDbModel } from "../../../../../../types/db/item.db-model";
 import { getCollection } from "@/lib/mongo/getDatabase";
 
+/* Sean Lester Benavides
+Created DAL for POST item */
+
 export const createItems = async (
   itemDocument: ItemDbModel,
 ): Promise<

@@ -2,6 +2,9 @@ import { DbCollections } from "@/lib/enum/DbCollections";
 import { getCollection } from "@/lib/mongo/getDatabase";
 import { CategoryDbModel } from "../../../../../../types/db/category.db-model";
 
+/* Sean Lester Benavides
+Created DAL for POST category */
+
 export const createCategory = async (
   categoryDocument: CategoryDbModel,
 ): Promise<

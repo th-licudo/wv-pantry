@@ -10,8 +10,15 @@ import { Button } from "@/components/ui/button";
 import { Loader2Icon } from "lucide-react";
 import { addItemAction } from "@/features/inventory/server/addItemAction";
 import { toast } from "sonner";
-import { FormDate, FormInput, FormNumberInput } from "@/components/ui/form-ui";
+import {
+  FormDate,
+  FormInput,
+  FormNumberInput,
+  FormSelect,
+} from "@/components/ui/form-ui";
 
+/* Sean Lester Benavides
+Added Item Form */
 interface ItemFormProps {
   onSuccessAction?: () => void;
 }
@@ -53,13 +60,23 @@ export default function AddItemForm({ onSuccessAction }: ItemFormProps) {
           placeholder="Enter item name"
           disabled={isSubmitting}
         />
-        <FormInput
+
+        {/* <FormInput
           control={form.control}
           name="category"
           label="Category"
           placeholder="Enter Category"
           disabled={isSubmitting}
+        /> */}
+
+        <FormSelect
+          control={form.control}
+          name="category"
+          label="Category"
+          placeholder="Select Category"
+          disabled={isSubmitting}
         />
+
         <FormNumberInput
           control={form.control}
           name="quantity"

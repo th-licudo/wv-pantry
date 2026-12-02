@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /* Sean Lester Benavides
-  Created Item Schema for form validation
+  Created Category Schema for form validation
 */
 export const CategorySchema = z.object({
   name: z.string().min(1, { message: "Name is required" }),
