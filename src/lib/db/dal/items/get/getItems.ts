@@ -49,8 +49,32 @@ export const getItems = async (): Promise<ItemModel[]> => {
 export const getGroceryItems = async (): Promise<ItemModel[]> => {
   const collection = await getCollection<ItemDbModel>(DbCollections.ITEMS);
 
+  const pipeline = [
+    { $match: {} },
+    {
+      $lookup: {
+        from: DbCollections.CATEGORIES,
+        localField: "category",
+        foreignField: "_id",
+        pipeline: [
+          {
+            $project: {
+              name: 1,
+            },
+          },
+        ],
+        as: "category_object",
+      },
+    },
+    {
+      $addFields: {
+        category_name: "$category_object.name",
+      },
+    },
+    { $project: { category_object: 0 } },
+  ];
   const result = await collection
-    .find({ expiration_date: { $exists: true, $ne: null } })
+    .aggregate<ItemDomainModel>(pipeline)
     .toArray();
 
   const groceryItems = result.map((item) => ({

@@ -5,7 +5,7 @@ import { createColumnHelper } from "@tanstack/react-table";
 import { type DataTableFeatures } from "./data-table-features";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { ItemModel } from "../../../types/db/item.db-model";
 import { ArrowUpDown } from "lucide-react";
 import EditItemDialog from "./forms/EditItemDialog";
@@ -42,6 +42,15 @@ export const columns = columnHelper.columns([
         </Button>
       );
     },
+    cell: ({ row }) => {
+      return (
+        <span>
+          {row.original.category_name
+            ?.map((cat) => (cat ? cat : "No Category"))
+            .join(", ")}
+        </span>
+      );
+    },
   }),
   columnHelper.accessor("quantity", {
     header: ({ column }) => {
@@ -68,19 +77,17 @@ export const columns = columnHelper.columns([
           <div className="flex items-center justify-center">
             {row.original.quantity}
           </div>
-          <div className="flex gap-1">
-            <Button variant="outline" size="icon">
-              <Plus />
-            </Button>
-
-            <Button variant="destructive" size="icon">
-              <Minus />
-            </Button>
-          </div>
 
           <div className="flex items-center justify-center">
-            {lowStock && <Badge variant="default" className="bg-warning
-            ">Low Stock</Badge>}
+            {lowStock && (
+              <Badge
+                variant="default"
+                className="bg-warning
+            "
+              >
+                Low Stock
+              </Badge>
+            )}
           </div>
         </div>
       );

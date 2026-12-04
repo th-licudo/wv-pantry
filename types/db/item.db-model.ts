@@ -29,6 +29,7 @@ export interface ItemModel {
   modified_by: ObjectId | null;
   created_at: Date;
   updated_at: Date;
+  category_name?: string[];
 }
 
 export interface ItemDomainModel {
@@ -36,6 +37,7 @@ export interface ItemDomainModel {
   name: string;
   quantity: number;
   category: string;
+  threshold: number;
   expiration_date?: Date | null;
   created_by: ObjectId | null;
   modified_by: ObjectId | null;
