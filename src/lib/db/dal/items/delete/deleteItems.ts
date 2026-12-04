@@ -4,6 +4,7 @@ import { getCollection } from "@/lib/mongo/getDatabase";
 import { ObjectId } from "mongodb";
 import { revalidatePath } from "next/cache";
 
+//Jeorgie Delete Functionality
 export const deleteItems = async (id: string) => {
   try {
     const collection =  await getCollection<ItemDbModel>(DbCollections.ITEMS)

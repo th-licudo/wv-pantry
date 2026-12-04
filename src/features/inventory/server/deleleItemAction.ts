@@ -2,6 +2,7 @@
 
 import { deleteItems } from "@/lib/db/dal/items/delete/deleteItems";
 
+//Jeorgie Delete functionality
 export const deleteItemAction = async (id: string) => {
   try {
     if (!id) {
