@@ -8,6 +8,8 @@ export default async function DemoPage() {
   console.log(items);
   const groceryItems = await getGroceryItems();
 
+  // Tom Licudo - Created the tabs layout for general and groceries table
+  
   return (
     <div className="container mx-auto py-10">
       <Tabs defaultValue="account">
