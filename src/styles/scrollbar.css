@@ -1,11 +1,5 @@
-/* A slim, unobtrusive scrollbar everywhere in the app — the browser default
-   is too bulky, on both the page's own scroll and any inner scroll area
-   (card lists, dropdown panels, tables), vertical or horizontal.
+/* Tom Licudo - Used the existing styles from the CRM App */
 
-   Applied two ways: `html` + the `*`-scoped `::-webkit-scrollbar` rules give
-   every scrollable element this look by default (including the page's own
-   scroll), and `scrollbar-thin` below is a utility class components can
-   still apply explicitly for clarity at the call site. */
 @layer base {
   html {
     scrollbar-width: thin;

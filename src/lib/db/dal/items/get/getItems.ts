@@ -6,6 +6,8 @@ import {
 } from "../../../../../../types/db/item.db-model";
 import { getCollection } from "@/lib/mongo/getDatabase";
 
+// Tom Licudo - Created both the GET server action functionality of the items in MongoDB.
+
 export const getItems = async (): Promise<ItemModel[]> => {
   const collection = await getCollection<ItemDbModel>(DbCollections.ITEMS);
 
@@ -45,6 +47,8 @@ export const getItems = async (): Promise<ItemModel[]> => {
 
   return items;
 };
+
+// Tom Licudo - Helped Sean apply the aggregation in the getGrocerItems.
 
 export const getGroceryItems = async (): Promise<ItemModel[]> => {
   const collection = await getCollection<ItemDbModel>(DbCollections.ITEMS);

@@ -16,6 +16,8 @@ export const createItems = async (
 
     const result = await collection.insertOne(itemDocument);
     
+
+    // Tom Licudo - Added revalidatePath for a quick update on the browser upon creation
     revalidatePath("/");
 
     return {

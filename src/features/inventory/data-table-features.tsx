@@ -1,3 +1,5 @@
+// Tom Licudo - Created this component to be used for the data-table used in the main page
+
 import {
   columnFilteringFeature,
   columnVisibilityFeature,
@@ -13,8 +15,7 @@ import {
   tableFeatures,
 } from "@tanstack/react-table"
 
-// New in v9: declare the features this table uses — anything you don't
-// register is tree-shaken out of the bundle.
+
 export const features = tableFeatures({
   columnFilteringFeature,
   columnVisibilityFeature,
@@ -28,6 +29,4 @@ export const features = tableFeatures({
   sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
 })
 
-// Pass this as the first generic argument to `ColumnDef`, `Column`, `Table`,
-// and `Row` so each type knows which feature APIs are available.
 export type DataTableFeatures = typeof features

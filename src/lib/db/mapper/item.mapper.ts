@@ -27,6 +27,8 @@ export const itemMapper = {
   },
 };
 
+// Tom Licudo - Created the item mapper for automatic mapping of fields from the from when editing the items
+
 export const editItemMapper = {
   toDocument(formData: EditItemFormValues): ItemDbModel {
     return {

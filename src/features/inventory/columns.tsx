@@ -1,5 +1,7 @@
 "use client";
 
+// Tom Licudo - Created the columns for the DataTable component to be used in the Inventory page. This includes sortable columns for name, category, quantity, and expiration date, as well as a display column for actions that includes an edit button and a delete button. The quantity column also includes buttons to increment and decrement the quantity of the item.
+
 import { createColumnHelper } from "@tanstack/react-table";
 
 import { type DataTableFeatures } from "./data-table-features";
@@ -13,8 +15,6 @@ import EditItemDialog from "./forms/EditItemDialog";
 import { handleDelete } from "../../../service/ItemService";
 
 const columnHelper = createColumnHelper<DataTableFeatures, ItemModel>();
-
-// Tom Licudo - Created the columns for the DataTable component to be used in the Inventory page. This includes sortable columns for name, category, quantity, and expiration date, as well as a display column for actions that includes an edit button and a delete button. The quantity column also includes buttons to increment and decrement the quantity of the item.
 
 export const columns = columnHelper.columns([
   columnHelper.accessor("name", {
@@ -111,6 +111,8 @@ export const columns = columnHelper.columns([
     header: "Actions",
     cell: ({ row }) => (
       <div className="flex gap-2">
+
+        {/* Tom Licudo - Connected the edit item dialog in the table for editing items */}
         <EditItemDialog data={row.original} />
         <Button
           variant="destructive"

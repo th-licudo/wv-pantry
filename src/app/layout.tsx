@@ -7,6 +7,8 @@ import DashboardDataProvider from "@/components/provider/DashboardDataProvider";
 import { CategoryProvider } from "@/contexts/CategoryContext";
 import { Toaster } from "sonner";
 
+// Tom Licudo - Setup the layout of the whole app (fonts, UI look)
+
 const aptos = localFont({
   variable: "--font-aptos",
   src: [

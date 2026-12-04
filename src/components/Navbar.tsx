@@ -1,6 +1,8 @@
 import AddItemDialog from "@/features/inventory/forms/AddItemDialog";
 import AddCategoryDialog from "@/features/inventory/forms/AddCategoryDialog";
 
+// Tom Licudo - Created the Navbar of the app that includes the two main action buttons for adding item and category
+
 export default function Navbar() {
   return (
     <nav className="bg-black p-4">

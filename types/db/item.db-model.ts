@@ -18,6 +18,8 @@ export interface ItemDbModel {
   updated_at: Date;
 }
 
+// Tom Licudo - Created a type for frontend data (none ObjectId _id) to avoid ObjectId errors in the client
+
 export interface ItemModel {
   _id: string;
   name: string;

@@ -1,10 +1,5 @@
-/*
- * Figma's dashed card outline: 1.5px stroke, 8px dash / 8px gap, drawn inside
- * the edge. CSS `border-dashed` can't set the dash length, so the dashes are an
- * SVG background sized to the border box (the 3px stroke is half-clipped by the
- * viewport = 1.5px inside). Pair with a transparent 1.5px border for layout.
- * Colours are hard-coded: accent-5 / accent-6 are the same in light and dark.
- */
+/* Tom Licudo - Used the existing styles from the CRM App */
+
 @utility dashed-border-accent-5 {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='8' fill='none' stroke='%23B6B6B6' stroke-width='3' stroke-dasharray='8 8'/%3E%3C/svg%3E");
   background-origin: border-box;

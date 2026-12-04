@@ -11,6 +11,8 @@ export const ItemSchema = z.object({
   threshold: z.number().min(1, { message: "Threshold must be at least 1" }),
 });
 
+// Tom Licudo - Created the Item Schema for form validation in editing item details
+
 export const EditItemSchema = z.object({
   _id: z.string().min(1, { message: "Item ID is required" }),
   name: z.string().min(1, { message: "Name is required" }),
