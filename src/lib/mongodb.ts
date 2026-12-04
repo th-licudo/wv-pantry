@@ -1,5 +1,7 @@
 import { MongoClient } from "mongodb";
 
+// Jeorgie - setup the mongodb connection client promise
+
 declare global {
   var _mongoClientPromise: Promise<MongoClient> | undefined;
 }
