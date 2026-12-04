@@ -9,6 +9,9 @@ import { getCollection } from "@/lib/mongo/getDatabase";
 export const getItems = async (): Promise<ItemModel[]> => {
   const collection = await getCollection<ItemDbModel>(DbCollections.ITEMS);
 
+  /* Sean Lester Benavides 
+  Created aggregation pipeline for getting category name */
+
   const pipeline = [
     { $match: { expiration_date: undefined } },
     {
@@ -36,6 +39,8 @@ export const getItems = async (): Promise<ItemModel[]> => {
   const result = await collection
     .aggregate<ItemDomainModel>(pipeline)
     .toArray();
+
+  /* */
 
   const items = result.map((item) => ({
     ...item,

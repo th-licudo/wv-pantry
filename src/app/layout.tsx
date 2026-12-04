@@ -30,6 +30,9 @@ export const metadata: Metadata = {
   description: "Wellevate Pantry",
 };
 
+/* Sean Lester Benavides 
+  Imported getAllRoles and pushed into DashboardDataProvider to be used as context */
+
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const categories = await getAllRoles();
 

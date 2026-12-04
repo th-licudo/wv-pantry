@@ -27,6 +27,8 @@ export const itemMapper = {
   },
 };
 
+/* */
+
 export const editItemMapper = {
   toDocument(formData: EditItemFormValues): ItemDbModel {
     return {

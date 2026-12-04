@@ -1,6 +1,9 @@
 import AddItemDialog from "@/features/inventory/forms/AddItemDialog";
 import AddCategoryDialog from "@/features/inventory/forms/AddCategoryDialog";
 
+/* Sean Lester Benavides 
+   Imported AddItemDialog and AddCategoryDialog */
+
 export default function Navbar() {
   return (
     <nav className="bg-black p-4">
