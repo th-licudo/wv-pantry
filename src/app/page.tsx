@@ -4,8 +4,8 @@ import { DataTable } from "@/features/inventory/data-table";
 import { getGroceryItems, getItems } from "@/lib/db/dal/items/get/getItems";
 
 export default async function DemoPage() {
+  // Tom Licudo - added the get server actions for fetching items
   const items = await getItems();
-  console.log(items);
   const groceryItems = await getGroceryItems();
 
   // Tom Licudo - Created the tabs layout for general and groceries table
