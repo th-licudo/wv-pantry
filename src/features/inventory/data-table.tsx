@@ -30,6 +30,9 @@ export function DataTable<TData extends RowData>({
   columns,
   data,
 }: Readonly<DataTableProps<TData>>) {
+
+  // Tom Licudo - Made the column headers sortable on click using the built in library from data-table shadcn
+  
   const [sorting, setSorting] = React.useState<SortingState>([]);
 
   const table = useTable({

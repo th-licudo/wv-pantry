@@ -11,10 +11,11 @@ import { Trash2 } from "lucide-react";
 import { ItemModel } from "../../../types/db/item.db-model";
 import { ArrowUpDown } from "lucide-react";
 import EditItemDialog from "./forms/EditItemDialog";
-// import { handleDecrement, handleIncrement } from "./server/action";
 import { handleDelete } from "../../../service/ItemService";
 
 const columnHelper = createColumnHelper<DataTableFeatures, ItemModel>();
+
+
 
 export const columns = columnHelper.columns([
   columnHelper.accessor("name", {
@@ -64,6 +65,8 @@ export const columns = columnHelper.columns([
         </Button>
       );
     },
+
+    // Tom Licudo - Added the low stock indicator logic for item quantity
     cell: ({ row }) => {
       const quantity = row.original.quantity;
       const threshold = row.original.threshold;
@@ -111,7 +114,6 @@ export const columns = columnHelper.columns([
     header: "Actions",
     cell: ({ row }) => (
       <div className="flex gap-2">
-
         {/* Tom Licudo - Connected the edit item dialog in the table for editing items */}
         <EditItemDialog data={row.original} />
         <Button
